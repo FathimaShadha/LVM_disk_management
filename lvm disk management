@@ -1,0 +1,14 @@
+# Create physical volume
+sudo pvcreate /dev/xvdf
+
+# Create volume group
+sudo vgcreate myvg /dev/xvdf
+
+# Create logical volume
+sudo lvcreate -L 1G -n mylv myvg
+
+# Format
+sudo mkfs.ext4 /dev/myvg/mylv
+
+# Mount
+sudo mount /dev/myvg/mylv /mnt
